@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="613" viewBox="0 0 1200 613" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">
+<title>Atlas design tokens — dark</title>
+  <rect id="Page/background" x="0" y="0" width="1200" height="613" rx="0" fill="#0B1220"/>
+<g id="AppHeader">
+  <rect id="surface" x="0" y="0" width="1200" height="64" rx="0" fill="#121A2B"/>
+  <rect id="rule" x="0" y="63" width="1200" height="1" rx="0" fill="#FFFFFF" fill-opacity="0.12"/>
+<g id="MenuButton">
+  <rect id="bar-1" x="24" y="24.32" width="16" height="2.56" rx="1.28" fill="#E6ECF5"/>
+  <rect id="bar-2" x="24" y="30.72" width="16" height="2.56" rx="1.28" fill="#E6ECF5"/>
+  <rect id="bar-3" x="24" y="37.12" width="16" height="2.56" rx="1.28" fill="#E6ECF5"/>
+</g>
+<g id="Brand">
+  <text id="name" x="64" y="30" font-size="20" font-weight="600" fill="#9DBDF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Atlas</text>
+  <text id="subtitle" x="64" y="46" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Fund administration</text>
+</g>
+<g id="IconButton/notifications">
+  <path id="bell" d="M1160.96 35.84 v-5.76 a7.04 7.04 0 0 1 14.08 0 v5.76 l2.56 3.2 h-19.2 z" fill="#E6ECF5"/>
+  <circle id="clapper" cx="1168" cy="41.6" r="2.24" fill="#E6ECF5"/>
+</g>
+</g>
+<g id="Page/title-row">
+  <text id="Text/title" x="24" y="112" font-size="24" font-weight="700" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Atlas Alpha</text>
+  <text id="Text/description" x="24" y="130" font-size="14" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Every value here is a token</text>
+<g id="Button/outline">
+  <rect id="surface" x="947" y="88" width="79" height="40" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="986.5" y="112.9" font-size="14" font-weight="600" fill="#9DBDF5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Review</text>
+</g>
+<g id="Button/solid">
+  <rect id="surface" x="1034" y="88" width="142" height="40" rx="8" fill="#9DBDF5"/>
+  <text id="label" x="1105" y="112.9" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Commit capital</text>
+</g>
+</g>
+<g id="Typography">
+  <text id="Text/title" x="24" y="198.16" font-size="24" font-weight="700" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">title — 24px · 700</text>
+  <text id="Text/heading" x="24" y="230.16" font-size="20" font-weight="600" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">heading — 20px · 600</text>
+  <text id="Text/subheading" x="24" y="252.14" font-size="14" font-weight="600" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">subheading — 14px · 600</text>
+  <text id="Text/body" x="24" y="276.14" font-size="16" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">body — 16px · 400</text>
+  <text id="Text/bodySmall" x="24" y="296.15999999999997" font-size="14" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">bodySmall — 14px · 400</text>
+  <text id="Text/caption" x="24" y="316.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">caption — 12px · 400</text>
+</g>
+<g id="Buttons">
+<g id="Button/solid">
+  <rect id="surface" x="24" y="340.08" width="71" height="40" rx="8" fill="#9DBDF5"/>
+  <text id="label" x="59.5" y="364.97999999999996" font-size="14" font-weight="600" fill="#0B1220" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Solid</text>
+</g>
+<g id="Button/soft">
+  <rect id="surface" x="103" y="340.08" width="63" height="40" rx="8" fill="#1B3460"/>
+  <text id="label" x="134.5" y="364.97999999999996" font-size="14" font-weight="600" fill="#9DBDF5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Soft</text>
+</g>
+<g id="Button/outline">
+  <rect id="surface" x="174" y="340.08" width="87" height="40" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="217.5" y="364.97999999999996" font-size="14" font-weight="600" fill="#9DBDF5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Outline</text>
+</g>
+<g id="Button/ghost">
+  <rect id="surface" x="269" y="340.08" width="71" height="40" rx="8" fill="none"/>
+  <text id="label" x="304.5" y="364.97999999999996" font-size="14" font-weight="600" fill="#9DBDF5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">Ghost</text>
+</g>
+</g>
+<g id="Palette">
+<g id="Swatch/primary.main">
+  <rect id="fill" x="24" y="404.08" width="48" height="48" rx="0" fill="#9DBDF5" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="24" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">primary.main</text>
+  <text id="value" x="24" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#9DBDF5</text>
+</g>
+<g id="Swatch/primary.soft">
+  <rect id="fill" x="188" y="404.08" width="48" height="48" rx="0" fill="#1B3460" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="188" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">primary.soft</text>
+  <text id="value" x="188" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#1B3460</text>
+</g>
+<g id="Swatch/secondary.main">
+  <rect id="fill" x="352" y="404.08" width="48" height="48" rx="0" fill="#7C9CCF" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="352" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">secondary.main</text>
+  <text id="value" x="352" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#7C9CCF</text>
+</g>
+<g id="Swatch/success.main">
+  <rect id="fill" x="516" y="404.08" width="48" height="48" rx="0" fill="#3CCB93" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="516" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">success.main</text>
+  <text id="value" x="516" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#3CCB93</text>
+</g>
+<g id="Swatch/warning.main">
+  <rect id="fill" x="680" y="404.08" width="48" height="48" rx="0" fill="#F0B65A" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="680" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">warning.main</text>
+  <text id="value" x="680" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#F0B65A</text>
+</g>
+<g id="Swatch/error.main">
+  <rect id="fill" x="844" y="404.08" width="48" height="48" rx="0" fill="#F0716C" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="844" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">error.main</text>
+  <text id="value" x="844" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#F0716C</text>
+</g>
+<g id="Swatch/text.primary">
+  <rect id="fill" x="1008" y="404.08" width="48" height="48" rx="0" fill="#E6ECF5" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="1008" y="468.08" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">text.primary</text>
+  <text id="value" x="1008" y="484.08" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#E6ECF5</text>
+</g>
+<g id="Swatch/text.secondary">
+  <rect id="fill" x="24" y="508.08" width="48" height="48" rx="0" fill="#9FB0C8" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="24" y="572.0799999999999" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">text.secondary</text>
+  <text id="value" x="24" y="588.0799999999999" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#9FB0C8</text>
+</g>
+<g id="Swatch/divider">
+  <rect id="fill" x="188" y="508.08" width="48" height="48" rx="0" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="188" y="572.0799999999999" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">divider</text>
+  <text id="value" x="188" y="588.0799999999999" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">rgba(255,255,255,0.12)</text>
+</g>
+<g id="Swatch/background.paper">
+  <rect id="fill" x="352" y="508.08" width="48" height="48" rx="0" fill="#121A2B" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+  <text id="label" x="352" y="572.0799999999999" font-size="12" font-weight="400" fill="#9FB0C8" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">background.paper</text>
+  <text id="value" x="352" y="588.0799999999999" font-size="12" font-weight="400" fill="#E6ECF5" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif">#121A2B</text>
+</g>
+</g>
+</svg>

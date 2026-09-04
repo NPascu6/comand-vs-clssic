@@ -1,0 +1,84 @@
+# A designer publishes in Figma; this turns it into a reviewed pull request — the Azure DevOps
+# twin of .github/workflows/figma-sync.yml. Run it by hand, or from a service hook relaying
+# Figma's LIBRARY_PUBLISH webhook with the parameters below.
+#
+# The build service identity needs Contribute, Create branch and Contribute to pull requests on
+# the repository. Variable group `figma` holds FIGMA_TOKEN (secret) and FIGMA_FILE_KEY.
+
+trigger: none
+pr: none
+
+parameters:
+  - name: authorHandle
+    displayName: Figma handle of the designer who published
+    type: string
+  - name: label
+    displayName: The Figma version label
+    type: string
+    default: ' '
+  - name: fixture
+    displayName: Rehearse with a recorded payload (local, brand-refresh, type-refresh)
+    type: string
+    default: ' '
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: figma
+
+steps:
+  - checkout: self
+    persistCredentials: true
+
+  - template: templates/setup-pnpm.yml
+
+  - script: |
+      set -euo pipefail
+      args=(--author-handle "$AUTHOR_HANDLE")
+      [ -n "${LABEL// }" ] && args+=(--label "$LABEL")
+      [ -n "${FIXTURE// }" ] && args+=(--fixture "$FIXTURE")
+      node scripts/figma-sync.ts "${args[@]}"
+    name: sync
+    displayName: Sync from Figma
+    workingDirectory: web/packages/figma-sync
+    env:
+      FIGMA_TOKEN: $(FIGMA_TOKEN)
+      FIGMA_FILE_KEY: $(FIGMA_FILE_KEY)
+      AUTHOR_HANDLE: ${{ parameters.authorHandle }}
+      LABEL: ${{ parameters.label }}
+      FIXTURE: ${{ parameters.fixture }}
+
+  - publish: web/packages/figma-sync/.sync
+    artifact: figma-sync
+    displayName: Keep the decision trace
+    condition: always()
+
+  # The sync writes the token files and the ledger; every other target is derived from them.
+  - script: node scripts/build-tokens.ts
+    displayName: Regenerate the targets
+    workingDirectory: web/packages/design-tokens
+    condition: and(succeeded(), eq(variables['sync.changed'], 'true'))
+
+  - script: |
+      set -euo pipefail
+      title="$(node -e "console.log(require('./web/packages/figma-sync/.sync/sync.json').title)")"
+      email="${AUTHOR_EMAIL:-${AUTHOR_HANDLE}@users.noreply.figma.com}"
+      git config user.name 'Azure Pipelines'
+      git config user.email 'azure-pipelines@users.noreply.dev.azure.com'
+      git switch -c "$BRANCH"
+      git add web/packages/design-tokens
+      git commit --author "$AUTHOR <$email>" --message "$title"
+      git push --force origin "HEAD:refs/heads/$BRANCH"
+      az repos pr create --auto-complete false \
+        --source-branch "$BRANCH" --target-branch "$(Build.SourceBranch)" \
+        --title "$title" --description "@web/packages/figma-sync/.sync/pull-request.md" \
+        || echo "a pull request for $BRANCH already exists; the push above updated it"
+    displayName: Commit as the designer and open the pull request
+    condition: and(succeeded(), eq(variables['sync.changed'], 'true'))
+    env:
+      AZURE_DEVOPS_EXT_PAT: $(System.AccessToken)
+      BRANCH: $(sync.branch)
+      AUTHOR: $(sync.author)
+      AUTHOR_EMAIL: $(sync.authorEmail)
+      AUTHOR_HANDLE: ${{ parameters.authorHandle }}

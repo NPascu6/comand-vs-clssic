@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.base.json",
+  // The token-usage scanner runs under Node, outside every package.
+  "files": ["token-usage/node.d.ts", "token-usage/build.ts"]
+}

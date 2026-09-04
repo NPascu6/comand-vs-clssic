@@ -1,0 +1,25 @@
+# Deploy a prebuilt static site (a pipeline artifact) to an Azure Static Web App.
+# One artifact serves dev and prod: nothing environment-specific is baked into it.
+
+parameters:
+  # Artifact name; a deployment job downloads it to $(Pipeline.Workspace)/<artifact>.
+  - name: artifact
+    type: string
+  # The Static Web App's deployment token: the `api_key` output of the site's
+  # Terraform stack, exported by templates/terraform.yml earlier in the job.
+  - name: token
+    type: string
+
+steps:
+  - download: current
+    artifact: ${{ parameters.artifact }}
+    displayName: Download ${{ parameters.artifact }}
+
+  - task: AzureStaticWebApp@0
+    displayName: Deploy ${{ parameters.artifact }}
+    inputs:
+      workingDirectory: $(Pipeline.Workspace)
+      app_location: ${{ parameters.artifact }}
+      skip_app_build: true
+      skip_api_build: true
+      azure_static_web_apps_api_token: ${{ parameters.token }}

@@ -1,0 +1,125 @@
+# A designer publishes in Figma; this turns it into a reviewed pull request.
+#
+# It runs the sync (web/packages/figma-sync): the Figma export is converted, checked against the
+# theme contract and WCAG AA, versioned by the shape of the change and attributed to whoever
+# published it. On a change it regenerates every target, commits as that designer and opens — or
+# updates — the pull request, whose description is the release report.
+#
+# Triggers
+#   workflow_dispatch     run it by hand; `fixture` rehearses with a recorded payload, no Figma needed
+#   repository_dispatch   event type `figma-publish`, sent by whatever relays Figma's LIBRARY_PUBLISH
+#                         webhook: { "client_payload": { "author_handle": "…", "label": "…" } }
+#
+# Secrets
+#   FIGMA_TOKEN      a personal access token with file_variables:read (the Variables REST API is
+#                    Enterprise-only; without it, rehearse with `fixture`)
+#   FIGMA_FILE_KEY   the design system file
+#   FIGMA_SYNC_TOKEN optional; a token with contents and pull-requests write. Pushes made with the
+#                    default GITHUB_TOKEN start no workflows, so without it the pull request's
+#                    checks have to be started by hand
+
+name: Figma sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      author_handle:
+        description: Figma handle of the designer who published (figma/authors.json maps it to a name)
+        required: true
+      label:
+        description: The Figma version label, shown on the release
+        required: false
+      fixture:
+        description: Rehearse with a recorded payload (local, brand-refresh, type-refresh) instead of Figma
+        required: false
+  repository_dispatch:
+    types: [figma-publish]
+
+# One sync at a time: two publishes in quick succession must not race for the same version.
+concurrency:
+  group: figma-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      AUTHOR_HANDLE: ${{ inputs.author_handle || github.event.client_payload.author_handle }}
+      LABEL: ${{ inputs.label || github.event.client_payload.label }}
+      FIXTURE: ${{ inputs.fixture }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.FIGMA_SYNC_TOKEN || github.token }}
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
+        working-directory: web
+
+      - name: Sync from Figma
+        id: sync
+        working-directory: web/packages/figma-sync
+        env:
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+          FIGMA_FILE_KEY: ${{ secrets.FIGMA_FILE_KEY }}
+        run: |
+          args=(--author-handle "$AUTHOR_HANDLE")
+          [ -n "$LABEL" ] && args+=(--label "$LABEL")
+          [ -n "$FIXTURE" ] && args+=(--fixture "$FIXTURE")
+          node scripts/figma-sync.ts "${args[@]}"
+
+      - name: Keep the decision trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: figma-sync
+          path: web/packages/figma-sync/.sync/
+          if-no-files-found: ignore
+
+      # The sync writes the token files and the ledger; the theme, the stylesheet, the JSON bundle
+      # and the Figma sheets are derived from them, and CI rejects a pull request where they lag.
+      - name: Regenerate the targets
+        if: steps.sync.outputs.changed == 'true'
+        working-directory: web/packages/design-tokens
+        run: node scripts/build-tokens.ts
+
+      - name: Commit as the designer and open the pull request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.FIGMA_SYNC_TOKEN || github.token }}
+          BRANCH: ${{ steps.sync.outputs.branch }}
+          TITLE: ${{ steps.sync.outputs.title }}
+          AUTHOR: ${{ steps.sync.outputs.author }}
+          AUTHOR_EMAIL: ${{ steps.sync.outputs.authorEmail }}
+        run: |
+          set -euo pipefail
+          # The designer is the author; the pipeline only commits on their behalf.
+          email="${AUTHOR_EMAIL:-${AUTHOR_HANDLE}@users.noreply.figma.com}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git add web/packages/design-tokens
+          git commit --author "$AUTHOR <$email>" --message "$TITLE"
+          # The branch belongs to the sync: a second publish before the merge rebuilds it from main.
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+
+          body=web/packages/figma-sync/.sync/pull-request.md
+          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            gh pr edit "$BRANCH" --title "$TITLE" --body-file "$body"
+          else
+            gh pr create --head "$BRANCH" --title "$TITLE" --body-file "$body" --label design-tokens \
+              || gh pr create --head "$BRANCH" --title "$TITLE" --body-file "$body"
+          fi
